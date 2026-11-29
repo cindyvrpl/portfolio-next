@@ -1,13 +1,22 @@
 import Hero from "@/components/Hero";
+import SkillCard from "@/components/SkillCard";
 import Kartu from "@/components/Kartu";
+
+const skills = [
+  { nama: "HTML", level: "Menengah" },
+  { nama: "CSS", level: "Menengah" },
+  { nama: "Git dan GitHub", level: "Dasar" },
+  { nama: "Desain poster dengan Canva", level: "Mahir" },
+  { nama: "JavaScript", level: "Dasar" },
+];
 
 const hobi = [
   "Memasak",
   "Membaca Alternative Universe",
   "Menonton film",
   "Badminton",
-  "Mendengarkan Musik",
-  "Bermain Game",
+  "Mendengarkan musik",
+  "Bermain game"
 ];
 
 const rencana = [
@@ -16,30 +25,10 @@ const rencana = [
   "Bekerja sebagai Web Developer",
 ];
 
-const skills = [
-  "HTML (Menengah)",
-  "CSS (Menengah)",
-  "Git dan GitHub (Dasar)",
-  "Desain poster dengan Canva (Mahir)",
-  "JavaScript (Dasar)",
-];
-
 const jadwal = [
-  {
-    hari: "Selasa",
-    waktu: "19.00 - 20.00",
-    kegiatan: "Membaca ulang modul",
-  },
-  {
-    hari: "Kamis",
-    waktu: "19.00 - 21.00",
-    kegiatan: "Mengerjakan tugas praktik",
-  },
-  {
-    hari: "Jumat",
-    waktu: "19.30 - 20.30",
-    kegiatan: "Merekam video dan menulis laporan",
-  },
+  { hari: "Selasa", waktu: "19.00 - 20.00", kegiatan: "Membaca ulang modul" },
+  { hari: "Kamis", waktu: "19.00 - 21.00", kegiatan: "Mengerjakan tugas praktik" },
+  { hari: "Jumat", waktu: "19.30 - 20.30", kegiatan: "Merekam video dan menulis laporan" },
 ];
 
 export default function Home() {
@@ -47,68 +36,70 @@ export default function Home() {
     <main className="mx-auto max-w-5xl px-4 py-10">
       <Hero
         nama="Cindy Verlita"
-        tagline="Siswa kelas X PPLG 1, calon Junior Web Developer di Kelas Industri UBIG."
+        tagline="Siswa kelas X SMK, calon Junior Web Developer di Kelas Industri UBIG."
       />
 
-      <div className="mt-10 space-y-6">
+      <div className="mt-10">
         <Kartu judul="Tentang Saya">
-          <p className="leading-relaxed text-gray-700">
-            Saya tinggal di Blitar dan senang mencoba hal baru
-            di dunia teknologi. Saya ingin bisa membuat website
-            yang bermanfaat untuk sekolah dan UMKM di sekitar rumah.
+          <p>
+            Saya tinggal di Blitar dan sedang mempelajari dunia teknologi,
+            khususnya pengembangan website. Saya ingin membuat website
+            yang bermanfaat untuk sekolah dan UMKM di sekitar saya.
           </p>
         </Kartu>
+      </div>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          <Kartu judul="Hobi">
-            <ul className="list-disc space-y-1 pl-5 text-gray-700">
-              {hobi.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Kartu>
-
-          <Kartu judul="Cita-cita">
-            <p className="mb-3 text-gray-700">
-              Menjadi <strong>Full Stack Web Developer.</strong>
-            </p>
-
-            <p className="mb-3 text-gray-700">
-              Langkah yang saya rencanakan:
-            </p>
-
-            <ol className="list-decimal space-y-2 pl-5 text-gray-700">
-              {rencana.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ol>
-          </Kartu>
-        </div>
-
-        <Kartu judul="Keahlian">
-          <ul className="list-disc space-y-1 pl-5 text-gray-700">
-            {skills.map((item) => (
+      <section className="mt-6 grid gap-4 md:grid-cols-2">
+        <Kartu judul="Hobi">
+          <ul className="list-disc pl-5">
+            {hobi.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-
-          <p className="mt-4 text-gray-700">
-            Ada 5 keahlian yang sedang saya kembangkan.
-          </p>
         </Kartu>
 
+        <Kartu judul="Cita-cita">
+          <p>Menjadi Full Stack Web Developer.</p>
+          <p className="mt-2">Langkah yang saya rencanakan:</p>
+          <ol className="list-decimal pl-5 mt-2">
+            {rencana.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+        </Kartu>
+      </section>
+
+      <section className="mt-6">
+        <Kartu judul="Keahlian">
+          <div className="grid gap-4 md:grid-cols-3">
+            {skills.map((skill) => (
+              <SkillCard
+                key={skill.nama}
+                nama={skill.nama}
+                level={skill.level}
+              />
+            ))}
+          </div>
+
+          <p className="mt-4">
+            Ada {skills.length} keahlian yang sedang saya kembangkan.
+          </p>
+        </Kartu>
+      </section>
+
+      <section className="mt-6">
         <Kartu judul="Jadwal Belajar">
-          <p className="mb-3 font-semibold text-gray-700">
+          <p className="mb-3">
             Jadwal belajar mandiri setiap minggu
           </p>
 
           <div className="overflow-x-auto">
-            <table className="w-full table-fixed text-left text-sm text-gray-700">
+            <table className="w-full text-left border-collapse">
               <thead className="bg-utama text-white">
                 <tr>
-                  <th className="w-1/5 p-2">Hari</th>
-                  <th className="w-1/4 p-2">Waktu</th>
-                  <th className="p-2">Kegiatan</th>
+                  <th className="border p-2">Hari</th>
+                  <th className="border p-2">Waktu</th>
+                  <th className="border p-2">Kegiatan</th>
                 </tr>
               </thead>
 
@@ -124,7 +115,7 @@ export default function Home() {
             </table>
           </div>
         </Kartu>
-      </div>
+      </section>
     </main>
   );
 }
