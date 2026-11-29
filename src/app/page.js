@@ -42,9 +42,8 @@ export default function Home() {
       <div className="mt-10">
         <Kartu judul="Tentang Saya">
           <p>
-            Saya tinggal di Blitar dan sedang mempelajari dunia teknologi,
-            khususnya pengembangan website. Saya ingin membuat website
-            yang bermanfaat untuk sekolah dan UMKM di sekitar saya.
+            Saya tinggal di Blitar dan senang mencoba hal baru di dunia teknologi. 
+            Saya ingin bisa membuat website yang bermanfaat untuk sekolah dan UMKM di sekitar rumah. 
           </p>
         </Kartu>
       </div>
